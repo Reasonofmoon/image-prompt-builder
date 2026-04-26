@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Prompt Builder</title>
+    <meta name="description" content="Advanced GPT Image 2 Prompt Builder & Visual Brief Generator">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Templates & Playbooks -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"></div>
+                <h1>Prompt Builder</h1>
+            </div>
+            
+            <div class="nav-section">
+                <h3>Playbooks</h3>
+                <ul class="template-list" id="playbook-list">
+                    <li class="template-item active" data-template="custom">Custom Build</li>
+                    <li class="template-item" data-template="cinematic">Cinematic Poster</li>
+                    <li class="template-item" data-template="product">Product Shot</li>
+                    <li class="template-item" data-template="ui">UI Mockup</li>
+                    <li class="template-item" data-template="infographic">Infographic</li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3>Actions</h3>
+                <button id="btn-reverse" class="btn secondary">
+                    <span>Reverse Prompting</span>
+                </button>
+                <button id="btn-clear" class="btn secondary danger">
+                    <span>Clear All Slots</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content: Slot Editor -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Visual Slots</h2>
+                <div class="top-bar-actions">
+                    <div class="size-checker" id="size-checker">
+                        <input type="text" id="input-size" placeholder="1536x1024" value="1536x1024">
+                        <button id="btn-check-size" class="btn text-btn">Check Size</button>
+                        <span id="size-status" class="status-badge"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="slots-grid" id="slots-container">
+                <!-- Slots will be generated dynamically by JS -->
+            </div>
+        </main>
+
+        <!-- Right Panel: Result & Preview -->
+        <aside class="right-panel">
+            <div class="panel-header">
+                <h2>Generated Prompt</h2>
+                <button id="btn-copy" class="btn icon-btn" title="Copy to clipboard">📋</button>
+            </div>
+            <div class="prompt-output-container">
+                <textarea id="prompt-output" readonly placeholder="Your structured prompt will appear here..."></textarea>
+            </div>
+            
+            <div class="validation-panel">
+                <h3>Validation & Rules</h3>
+                <ul id="validation-list" class="validation-list">
+                    <!-- Validation warnings go here -->
+                </ul>
+            </div>
+
+            <div class="generate-action">
+                <button id="btn-generate" class="btn primary glow">Generate Image</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-reverse" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Reverse Prompting</h3>
+                <button class="btn icon-btn btn-close-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <p>Upload an image to extract its 11 visual slots using a Vision model (Mockup UI).</p>
+                <div class="upload-area" id="upload-area">
+                    <p>Drag & Drop an image here or click to browse</p>
+                    <input type="file" id="file-upload" accept="image/*" hidden>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
